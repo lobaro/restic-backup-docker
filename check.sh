@@ -24,15 +24,16 @@ rm -f ${lastLogfile} ${lastMailLogfile}
 echo "Starting Check at $(date +"%Y-%m-%d %H:%M:%S")"
 echo "Starting Check at $(date)" >> ${lastLogfile}
 logLast "CHECK_CRON: ${CHECK_CRON}"
+logLast "OPTIONS_ARGS: ${OPTIONS_ARGS}"
 logLast "RESTIC_DATA_SUBSET: ${RESTIC_DATA_SUBSET}"
 logLast "RESTIC_REPOSITORY: ${RESTIC_REPOSITORY}"
 logLast "AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}"
 
 # Do not save full check log to logfile but to check-last.log
 if [ -n "${RESTIC_DATA_SUBSET}" ]; then
-    restic check --read-data-subset=${RESTIC_DATA_SUBSET} >> ${lastLogfile} 2>&1
+    restic ${OPTIONS_ARGS} check --read-data-subset=${RESTIC_DATA_SUBSET} >> ${lastLogfile} 2>&1
 else
-    restic check >> ${lastLogfile} 2>&1
+    restic ${OPTIONS_ARGS} check >> ${lastLogfile} 2>&1
 fi
 checkRC=$?
 logLast "Finished check at $(date)"
@@ -40,7 +41,7 @@ if [[ $checkRC == 0 ]]; then
     echo "Check Successful"
 else
     echo "Check Failed with Status ${checkRC}"
-    restic unlock
+    restic ${OPTIONS_ARGS} unlock
     copyErrorLog
 fi
 
