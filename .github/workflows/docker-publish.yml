@@ -12,6 +12,8 @@ on:
     tags: [ 'v*.*.*' ]
   pull_request:
     branches: [ "master" ]
+  # Enable manual triggering
+  workflow_dispatch:
 
 env:
   # Use docker.io for Docker Hub if empty
