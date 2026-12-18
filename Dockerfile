@@ -15,7 +15,9 @@ RUN if [ "$TARGETPLATFORM" = "linux/amd64" ]; then \
 
 FROM docker.io/restic/restic:0.18.0
 
-RUN apk add --update --no-cache curl mailx shadow
+# The base image's tzdata is as old as its release; upgrade it so TZ and the cron jobs use current rules
+RUN apk add --update --no-cache curl mailx shadow && \
+    apk upgrade --no-cache tzdata
 
 COPY --from=rclone /bin/rclone /bin/rclone
 

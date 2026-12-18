@@ -425,6 +425,18 @@ class TestTimezone:
         """TZ=Europe/Berlin changes the container timezone"""
         assert timezone.zone({"TZ": "Europe/Berlin"}) in ("CET", "CEST")
 
+    def test_timezone_rules_are_current(self, timezone):
+        """TZ follows current time zone rules from the shipped tzdata"""
+        # 1796126400 is 2026-12-01 12:00 UTC; Vancouver is permanently UTC-7 since Nov 2026
+        out = run_once(
+            timezone.client,
+            timezone.image,
+            entrypoint=["date", "-d", "@1796126400", "+%z"],
+            environment={"TZ": "America/Vancouver"},
+            labels=LABELS,
+        )
+        assert out.strip() == "-0700"
+
 
 # ---------------------------------------------------------------------------
 # RESTIC_TAG handling
