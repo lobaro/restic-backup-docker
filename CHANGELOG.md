@@ -9,6 +9,9 @@
 ### Changed
 * The Dockerfile now sets the mode of `backup`, `check` and `entry.sh` itself (`COPY --chmod=755`), so the image no longer depends on the build host's umask or on the exec bit of the checked-out scripts. BuildKit is required as before (default since Docker 23)
 
+### Fixed
+* Upgrade `tzdata` when building the image, so `TZ`, `BACKUP_CRON` and `CHECK_CRON` follow current time zone rules (#114)
+
 ### Removed
 * `config-broken.yml` and `docker-compose.test.broken.yml`, replaced by `tests/structure.yml` and the test workflow
 
